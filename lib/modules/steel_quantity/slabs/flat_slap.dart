@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -138,7 +141,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabLengthStWiDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -153,7 +156,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarNumStWiDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -168,7 +171,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarLengthStWiDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -183,7 +186,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarDiameterWiDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -225,7 +228,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabLengthStLeDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -240,7 +243,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarNumStLeDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -255,7 +258,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarLengthStLeDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -270,7 +273,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarDiameterLeDown =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -343,7 +346,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabLengthStWiUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -358,7 +361,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarNumStWiUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -373,7 +376,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarLengthStWiUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -388,7 +391,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarDiameterWiUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -430,7 +433,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabLengthStLeUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -445,7 +448,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarNumStLeUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -460,7 +463,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarLengthStLeUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -475,7 +478,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.flatSlabBarDiameterLeUp =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -531,7 +534,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                             type: TextInputType.number,
                             onChange: (value) {
                               cubit.flatSlabAdditionalDiameterStLe =
-                                  num.parse(value);
+                                  (num.tryParse(value) ?? 0);
                             },
                           ),
                         ),
@@ -548,7 +551,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                             type: TextInputType.number,
                             onChange: (value) {
                               cubit.flatSlabAdditionalLengthStLe =
-                                  num.parse(value);
+                                  (num.tryParse(value) ?? 0);
                             },
                           ),
                         ),
@@ -561,6 +564,7 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                   child: resultButton(
                     function: () {
                       cubit.calculateFlatSlabSteelWeight();
+                      AdsManager.instance.onCalculatePressed();
                     },
                     text: 'احسب',
                     background: const Color(0xFFE6A500),
@@ -631,6 +635,8 @@ class FlatSlabSteelQuantity extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
+                ExportPdfButton(buildData: () => Reports.flatSlabSteel(cubit)),
+                const AdBanner(),
               ],
             ),
           );

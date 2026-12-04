@@ -1,5 +1,4 @@
-import 'package:civilengineering/modules/equations/excavation_equation.dart';
-import 'package:civilengineering/modules/equations/steel_equation.dart';
+import 'package:digital/modules/equations/steel_equation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,6 +6,7 @@ import '../../../../../shared/cubit/cubit.dart';
 import '../../../../../shared/cubit/states.dart';
 import 'brick_equation.dart';
 import 'concrete_equation.dart';
+import 'excavation_equation.dart';
 
 class Equations extends StatelessWidget {
   const Equations({Key? key}) : super(key: key);

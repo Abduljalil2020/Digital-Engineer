@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -87,7 +90,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabLengthStWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -102,7 +105,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabBarNumStWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -117,7 +120,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabBarLengthWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -132,7 +135,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabBarDiameterWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -174,7 +177,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabLengthStLe =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -189,7 +192,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabBarNumStLe =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -204,7 +207,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabBarLengthLe =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -219,7 +222,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.solidSlabBarDiameterLe =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -274,7 +277,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                             type: TextInputType.number,
                             onChange: (value) {
                               cubit.solidSlabAdditionalDiameterStLe =
-                                  num.parse(value);
+                                  (num.tryParse(value) ?? 0);
                             },
                           ),
                         ),
@@ -290,7 +293,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                           type: TextInputType.number,
                           onChange: (value) {
                             cubit.solidSlabAdditionalLengthStLe =
-                                num.parse(value);
+                                (num.tryParse(value) ?? 0);
                           },
                         ),
                       ),
@@ -302,6 +305,7 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                   child: resultButton(
                     function: () {
                       cubit.calculateSolidSlabSteelWeight();
+                      AdsManager.instance.onCalculatePressed();
                     },
                     text: 'احسب',
                     background: const Color(0xFFE6A500),
@@ -352,6 +356,8 @@ class SolidSlabSteelQuantity extends StatelessWidget {
                     ],
                   ),
                 ),
+                ExportPdfButton(buildData: () => Reports.solidSlabSteel(cubit)),
+                const AdBanner(),
               ],
             ),
           );

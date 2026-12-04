@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -48,7 +51,7 @@ class RectanglerColumn extends StatelessWidget {
                                 height: screenHeight / 4,
                                 child: const Image(
                                   image: AssetImage(
-                                      'assets/images/column_rec.png'),
+                                      'assets/images/concrete/column_rec.png'),
                                 ),
                               ),
                               const SizedBox(
@@ -62,7 +65,7 @@ class RectanglerColumn extends StatelessWidget {
                                   type: TextInputType.number,
                                   onChange: (value) {
                                     cubit.recColumnCementRatio =
-                                        num.parse(value);
+                                        (num.tryParse(value) ?? 0);
                                   },
                                 ),
                               ),
@@ -81,7 +84,7 @@ class RectanglerColumn extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.recColumnLength =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -95,7 +98,7 @@ class RectanglerColumn extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.recColumnWidth =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -109,7 +112,7 @@ class RectanglerColumn extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.recColumnHeight =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -123,7 +126,7 @@ class RectanglerColumn extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.recColumnNumber =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -138,6 +141,7 @@ class RectanglerColumn extends StatelessWidget {
                       child: resultButton(
                         function: () {
                           cubit.calculateRecColumnConcreteVolume();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -146,6 +150,7 @@ class RectanglerColumn extends StatelessWidget {
                     ),
                   ],
                 ),
+
                 Center(
                   child: Column(
                     children: [
@@ -225,6 +230,8 @@ class RectanglerColumn extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
+                ExportPdfButton(buildData: () => Reports.rectColumn(cubit)),
+                const AdBanner(),
               ],
             ),
           );

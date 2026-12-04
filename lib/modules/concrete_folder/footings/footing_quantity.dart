@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -42,7 +45,7 @@ class Footing extends StatelessWidget {
                                 children: const [
                                   Image(
                                     image: AssetImage(
-                                        'assets/images/footconc.png'),
+                                        'assets/images/concrete/footconc.png'),
                                   ),
                                 ],
                               )),
@@ -59,7 +62,7 @@ class Footing extends StatelessWidget {
                                                 prefix: Icons.height,
                                                 type: TextInputType.number,
                                                 onChange: (value) {
-                                                  cubit.footLength = num.parse(value);
+                                                  cubit.footLength = (num.tryParse(value) ?? 0);
                                                 },
                                               ),
                                 ),
@@ -73,7 +76,7 @@ class Footing extends StatelessWidget {
                           prefix: Icons.height,
                           type: TextInputType.number,
                           onChange: (value) {
-                            cubit.footWidth = num.parse(value);
+                            cubit.footWidth = (num.tryParse(value) ?? 0);
                           },
                         ),
                                 ),
@@ -87,7 +90,7 @@ class Footing extends StatelessWidget {
                           prefix: Icons.height,
                           type: TextInputType.number,
                           onChange: (value) {
-                            cubit.footHeight = num.parse(value);
+                            cubit.footHeight = (num.tryParse(value) ?? 0);
                           },
                         ),
                                 ),
@@ -111,7 +114,7 @@ class Footing extends StatelessWidget {
                     type: TextInputType.number,
                     onChange: (value) {
                       cubit.footCementRatio =
-                          num.parse(value);
+                          (num.tryParse(value) ?? 0);
                     },
                   ),
                           ),
@@ -126,7 +129,7 @@ class Footing extends StatelessWidget {
                       type: TextInputType.number,
                       onChange: (value) {
                         cubit.footNumber =
-                            num.parse(value);
+                            (num.tryParse(value) ?? 0);
                       },
                     ),
                           ),
@@ -138,6 +141,7 @@ class Footing extends StatelessWidget {
                       child: resultButton(
                         function: () {
                           cubit.calculateFootingConcreteVolume();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -242,7 +246,7 @@ class Footing extends StatelessWidget {
                 //           height: double.infinity,
                 //           child: Image(
                 //             image: AssetImage(
-                //                 'assets/images/footconc.png'),
+                //                 'assets/images/concrete/footconc.png'),
                 //             fit: BoxFit.contain,
                 //           ),
                 //         ),
@@ -255,7 +259,7 @@ class Footing extends StatelessWidget {
                 //           type: TextInputType.number,
                 //           onChange: (value) {
                 //             cubit.footCementRatio =
-                //                 num.parse(value);
+                //                 (num.tryParse(value) ?? 0);
                 //           },
                 //         ),
                 //       ),
@@ -272,7 +276,7 @@ class Footing extends StatelessWidget {
                 //             type: TextInputType.number,
                 //             onChange: (value) {
                 //               cubit.footNumber =
-                //                   num.parse(value);
+                //                   (num.tryParse(value) ?? 0);
                 //             },
                 //           ),
                 //         ),
@@ -292,7 +296,7 @@ class Footing extends StatelessWidget {
                 //               prefix: Icons.height,
                 //               type: TextInputType.number,
                 //               onChange: (value) {
-                //                 cubit.footLength = num.parse(value);
+                //                 cubit.footLength = (num.tryParse(value) ?? 0);
                 //               },
                 //             ),
                 //           ),
@@ -307,7 +311,7 @@ class Footing extends StatelessWidget {
                 //                 prefix: Icons.height,
                 //                 type: TextInputType.number,
                 //                 onChange: (value) {
-                //                   cubit.footWidth = num.parse(value);
+                //                   cubit.footWidth = (num.tryParse(value) ?? 0);
                 //                 },
                 //               ),
                 //             ),
@@ -323,7 +327,7 @@ class Footing extends StatelessWidget {
                 //                 prefix: Icons.height,
                 //                 type: TextInputType.number,
                 //                 onChange: (value) {
-                //                   cubit.footHeight = num.parse(value);
+                //                   cubit.footHeight = (num.tryParse(value) ?? 0);
                 //                 },
                 //               ),
                 //             ),
@@ -382,6 +386,8 @@ class Footing extends StatelessWidget {
                 //     ],
                 //   ),
                 // ),
+                ExportPdfButton(buildData: () => Reports.footing(cubit)),
+                const AdBanner(),
               ],
             ),
           );

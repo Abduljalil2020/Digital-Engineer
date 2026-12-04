@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../shared/cubit/cubit.dart';
 import '../../../../shared/cubit/states.dart';
+import '../../shared/ads/ads.dart';
 import 'developer_data.dart';
 
 class About extends StatelessWidget {
@@ -33,34 +34,33 @@ class About extends StatelessWidget {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  DrawerHeader(
-                    decoration: const BoxDecoration(
-                      color:Color(0xff7A87FB),
-
-                    ),
-                    child: Column(
-                      children: const [
-                        Image(
-                          image: AssetImage(
-                              'assets/images/others/splashh.png'
-                          ,
-                          ),
-                         height: 100,
-                          width: 100,
-                          //fit: BoxFit.contain,
-                        ),
-                        Center(child:
-                        Text('المهندس الإلكتروني',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,color: Colors.white
-                        ),),
-
-
-                        ),
-                      ],
+              DrawerHeader(
+              decoration: const BoxDecoration(
+              color: Color(0xff7A87FB),
+            ),
+            child: Column(
+              children: const [
+                Expanded(
+                  child: Image(
+                    image: AssetImage('assets/images/others/splashh.png'),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                SizedBox(height: 8), // Optional spacing
+                Center(
+                  child: Text(
+                    'المهندس الإلكتروني',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                      color: Colors.white,
                     ),
                   ),
+                ),
+              ],
+            ),
+          ),
+
                   ListTile(
                     leading: const Icon(
                       Icons.account_circle,
@@ -113,6 +113,28 @@ class About extends StatelessWidget {
                     ),
                     onTap: () {
                       cubit.email();
+                    },
+                  ),
+                  // «إعدادات الخصوصية»: بيظهر بس للمستخدمين اللي جوجل
+                  // بتطلب لهم خيار تغيير الموافقة (أوروبا/بريطانيا/سويسرا).
+                  ValueListenableBuilder<bool>(
+                    valueListenable:
+                        AdsManager.instance.privacyOptionsRequired,
+                    builder: (context, isRequired, _) {
+                      if (!isRequired) return const SizedBox.shrink();
+                      return ListTile(
+                        leading: const Icon(
+                          Icons.privacy_tip,
+                          color: Color(0xff7A87FB),
+                        ),
+                        title: const Text('إعدادات الخصوصية',
+                            textDirection: TextDirection.rtl,
+                            style: TextStyle(fontWeight: FontWeight.bold)),
+                        onTap: () {
+                          Navigator.pop(context);
+                          AdsManager.instance.showPrivacyOptions();
+                        },
+                      );
                     },
                   ),
 

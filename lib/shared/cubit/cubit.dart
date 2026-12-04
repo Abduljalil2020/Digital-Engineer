@@ -1,23 +1,22 @@
-import 'package:civilengineering/modules/brick_quantity/small_brick_m2_quan.dart';
-import 'package:civilengineering/modules/brick_quantity/small_brick_m3_quantity.dart';
-import 'package:civilengineering/modules/concrete_folder/columns/circular_column.dart';
-import 'package:civilengineering/modules/concrete_folder/columns/rectangler_column.dart';
-import 'package:civilengineering/modules/steel_quantity/beams/beam_steel_quantity.dart';
-import 'package:civilengineering/modules/steel_quantity/columns/columns_steel_quantity.dart';
-import 'package:civilengineering/modules/steel_quantity/footings/footings_steel_quantity.dart';
-import 'package:civilengineering/modules/steel_quantity/slabs/flat_slap.dart';
-import 'package:civilengineering/modules/steel_quantity/slabs/slabs_steel_Quantity.dart';
-import 'package:civilengineering/modules/steel_quantity/slabs/solid_slab.dart';
-import 'package:civilengineering/shared/cubit/states.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:digital/shared/cubit/states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../modules/brick_quantity/small_brick_m2_quan.dart';
+import '../../modules/brick_quantity/small_brick_m3_quantity.dart';
 import '../../modules/concrete_folder/beams/beam_quantity.dart';
+import '../../modules/concrete_folder/columns/circular_column.dart';
 import '../../modules/concrete_folder/columns/column_quantity.dart';
+import '../../modules/concrete_folder/columns/rectangler_column.dart';
 import '../../modules/concrete_folder/footings/footing_quantity.dart';
 import '../../modules/concrete_folder/slabs/slabs.dart';
+import '../../modules/steel_quantity/beams/beam_steel_quantity.dart';
+import '../../modules/steel_quantity/columns/columns_steel_quantity.dart';
+import '../../modules/steel_quantity/footings/footings_steel_quantity.dart';
+import '../../modules/steel_quantity/slabs/flat_slap.dart';
+import '../../modules/steel_quantity/slabs/slabs_steel_Quantity.dart';
+import '../../modules/steel_quantity/slabs/solid_slab.dart';
 
 class AppCubit extends Cubit<AppStates> {
   AppCubit() : super(AppInitialState());
@@ -445,65 +444,53 @@ class AppCubit extends Cubit<AppStates> {
     return null;
   }
 ////////////////////About Screen/////////////////////////////
+  ///FINISHING///
+  // _CeramicaCalculatorState j = _CeramicaCalculatorState();
+  double gra5velFootVol =          0;
+
+
+  dynamic calculateCeramicQuantity() {
+    concVol = (footNumber * footLength * footWidth * footHeight);
+    gravelFootVol = concVol * 0.8;
+    sandFootVol = (concVol * 0.4);
+    cementFootVol = (concVol * footCementRatio) / 50;
+    waterFootVol = (concVol * 175) / 1000;
+
+    emit(AppCalculateFootingConcreteVolume());
+  }
+
+
+
+
+
+
+
+
+  /////////////////////////////////////////
   final String content =
 
       'دعوة لتجربة تطبيق المهندس الالكتروني على جوجل بلاى';
   void shareContent() {
-    Share.share(content);
-
+    SharePlus.instance.share(ShareParams(text: content));
   }
 
-  calling()async{
-    const url = 'tel:+201095937158';
-    if( await canLaunch(url)){
-      await launch(url);
-    }else{
-      throw 'Could not launch $url';
+  // فتح أي رابط خارج التطبيق (اتصال، واتساب، لينكدإن، إيميل، يوتيوب)
+  Future<void> _open(String url) async {
+    final uri = Uri.parse(url);
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      debugPrint('Could not launch $url');
     }
   }
 
-  whatsapp()async{
-    const url = "whatsapp://send?phone=+201095937158";
-    if( await canLaunch(url)){
-      await launch(url);
-    }else{
-      throw 'Could not launch $url';
-    }
-  }
-  linkidin()async{
-    {
-      await launch("https://www.linkedin.com/in/mohammed-abduljalil-312251202/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BL6%2BbTny2QNOHPq1Z2%2FyAew%3D%3D");
-    }
+  Future<void> calling() => _open('tel:+201095937158');
 
+  Future<void> whatsapp() => _open('https://wa.me/201095937158');
+
+  Future<void> linkidin() => _open(
+      'https://www.linkedin.com/in/mohammed-abduljalil-312251202/');
+
+  Future<void> email() => _open('mailto:mhmd.abdelnaby@hotmail.com');
+
+  Future<void> youtube() =>
+      _open('https://youtube.com/@user-db1ui9cx3q?si=UJN6Pl5Q7LwIy5cz');
 }
-  email()async{
-    {
-      {
-        await launch ("mailto:mhmd.abdelnaby@hotmail.com");
-     }
-    }
-
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-
-
-
-

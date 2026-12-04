@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -44,7 +47,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                             children: const [
                               Image(
                                 image:
-                                    AssetImage('assets/images/beam8.png'),
+                                    AssetImage('assets/images/steel/beam8.png'),
                               ),
                             ],
                           )),
@@ -61,7 +64,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.beamLengthSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -75,7 +78,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.beamBarNumSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -89,7 +92,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.beamDiameterSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -104,7 +107,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.beamDiameterStirupSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -127,7 +130,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                               label: 'عدد الكانات فى\nالمتر',
                               type: TextInputType.number,
                               onChange: (value) {
-                                cubit.beamStirupNumSt = num.parse(value);
+                                cubit.beamStirupNumSt = (num.tryParse(value) ?? 0);
                               },
                             ),
                           ),
@@ -141,7 +144,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                               type: TextInputType.number,
                               onChange: (value) {
                                 cubit.beamStirupLengthSt =
-                                    num.parse(value);
+                                    (num.tryParse(value) ?? 0);
                               },
                             ),
                           ),
@@ -153,6 +156,7 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                       child: resultButton(
                         function: () {
                           cubit.calculateBeamSteelWeight();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -217,6 +221,8 @@ final  TextEditingController beamStirupNumStController = TextEditingController()
                     ],
                   ),
                 ),
+                ExportPdfButton(buildData: () => Reports.beamSteel(cubit)),
+                const AdBanner(),
               ],
             ),
           );

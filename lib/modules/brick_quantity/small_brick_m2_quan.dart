@@ -1,3 +1,6 @@
+import '../../shared/pdf/export_pdf_button.dart';
+import '../../shared/pdf/reports.dart';
+import '../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -62,7 +65,7 @@ class BigBrickBrickQuantity extends StatelessWidget {
                                     label: 'طول البلوك/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.blokLength = double.parse(value);
+                                      cubit.blokLength = (double.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -75,7 +78,7 @@ class BigBrickBrickQuantity extends StatelessWidget {
                                     label: 'ارتفاع البلوك/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.blokHeight = double.parse(value);
+                                      cubit.blokHeight = (double.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -98,7 +101,7 @@ class BigBrickBrickQuantity extends StatelessWidget {
                             label: 'ارتفاع الجدار/متر',
                             type: TextInputType.number,
                             onChange: (value) {
-                              cubit.wallHeight = double.parse(value);
+                              cubit.wallHeight = (double.tryParse(value) ?? 0);
                             },
                           ),
                         ),
@@ -114,7 +117,7 @@ class BigBrickBrickQuantity extends StatelessWidget {
                             type: TextInputType.number,
                             onChange: (value) {
                               cubit.wallLength =
-                                  double.parse(value);
+                                  (double.tryParse(value) ?? 0);
                             },
                           ),
                         ),
@@ -131,6 +134,7 @@ class BigBrickBrickQuantity extends StatelessWidget {
                         child: resultButton(
                           function: () {
                             cubit.calculateBrickM2Quantity();
+                            AdsManager.instance.onCalculatePressed();
                           },
                           text: 'احسب',
                           background: const Color(0xFFE6A500),
@@ -152,7 +156,7 @@ class BigBrickBrickQuantity extends StatelessWidget {
                           ),
                           Expanded(
                             child: resultTextContainer_scroll(
-                                output: 'مساحةالطوب/م3'),
+                                output: 'مساحةالطوب/م2'),
                           )
                         ],
                       ),
@@ -172,6 +176,8 @@ class BigBrickBrickQuantity extends StatelessWidget {
                     ],
                   ),
                 ),
+                ExportPdfButton(buildData: () => Reports.brickM2(cubit)),
+                const AdBanner(),
               ],
             ),
           );

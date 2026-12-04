@@ -26,7 +26,7 @@ class SlabsSteelQuantity extends StatelessWidget {
               items: [
                 BottomNavigationBarItem(
                   icon: Image.asset(
-                    "assets/images/slab_conc.png",
+                    "assets/images/concrete/slab_conc.png",
                     width: 24,
                     height: 24,
                   ),
@@ -34,7 +34,7 @@ class SlabsSteelQuantity extends StatelessWidget {
                 ),
                 BottomNavigationBarItem(
                   icon: Image.asset(
-                    "assets/images/slab_conc.png",
+                    "assets/images/concrete/slab_conc.png",
                     width: 24,
                     height: 24,
                   ),

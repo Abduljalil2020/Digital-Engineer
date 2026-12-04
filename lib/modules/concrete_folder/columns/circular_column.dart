@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -42,7 +45,7 @@ class CircularColumn extends StatelessWidget {
                             children: const [
                               Image(
                                 image: AssetImage(
-                                    'assets/images/colum_conc.png'),
+                                    'assets/images/concrete/colum_conc.png'),
                               ),
                             ],
                           )),
@@ -59,7 +62,7 @@ class CircularColumn extends StatelessWidget {
                                   type: TextInputType.number,
                                   onChange: (value) {
                                     cubit.cirqColumnDiameter =
-                                        num.parse(value);
+                                        (num.tryParse(value) ?? 0);
                                   },
                                 ),
                                 const SizedBox(
@@ -72,7 +75,7 @@ class CircularColumn extends StatelessWidget {
                                   type: TextInputType.number,
                                   onChange: (value) {
                                     cubit.cirqColumnHeight =
-                                        num.parse(value);
+                                        (num.tryParse(value) ?? 0);
                                   },
                                 ),
                                 const SizedBox(
@@ -85,7 +88,7 @@ class CircularColumn extends StatelessWidget {
                                   type: TextInputType.number,
                                   onChange: (value) {
                                     cubit.cirqColumnCementRatio =
-                                        num.parse(value);
+                                        (num.tryParse(value) ?? 0);
                                   },
                                 ),
                                 const SizedBox(
@@ -98,7 +101,7 @@ class CircularColumn extends StatelessWidget {
                                   type: TextInputType.number,
                                   onChange: (value) {
                                     cubit.cirqColumnNumber =
-                                        num.parse(value);
+                                        (num.tryParse(value) ?? 0);
                                   },
                                 ),
                               ],
@@ -112,6 +115,7 @@ class CircularColumn extends StatelessWidget {
                       child: resultButton(
                         function: () {
                           cubit.calculateCircularColumnConcreteVolume();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -199,6 +203,8 @@ class CircularColumn extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
+                ExportPdfButton(buildData: () => Reports.circColumn(cubit)),
+                const AdBanner(),
               ],
             ),
           );

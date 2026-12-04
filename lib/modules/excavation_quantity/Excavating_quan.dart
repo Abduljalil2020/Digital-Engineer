@@ -1,3 +1,6 @@
+import '../../shared/pdf/export_pdf_button.dart';
+import '../../shared/pdf/reports.dart';
+import '../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -85,7 +88,7 @@ class ExcavationQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.excLength =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
 
 
@@ -101,7 +104,7 @@ class ExcavationQuantity extends StatelessWidget {
                                     label: 'العرض/م',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.excWidth = num.parse(value);
+                                      cubit.excWidth = (num.tryParse(value) ?? 0);
                                     },
 
                                   ),
@@ -116,7 +119,7 @@ class ExcavationQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.excHeight =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
 
                                   ),
@@ -135,6 +138,7 @@ class ExcavationQuantity extends StatelessWidget {
                       child: resultButton(
                         function: () {
                           cubit.calculateExcavationVolume();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -162,6 +166,8 @@ class ExcavationQuantity extends StatelessWidget {
                     ],
                   ),
                 ),
+                ExportPdfButton(buildData: () => Reports.excavation(cubit)),
+                const AdBanner(),
               ],
             ),
           );

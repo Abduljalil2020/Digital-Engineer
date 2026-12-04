@@ -25,7 +25,7 @@ class ColumnQuantity extends StatelessWidget {
               items: [
                 BottomNavigationBarItem(
                   icon: Image.asset(
-                    "assets/images/column_rec.png",
+                    "assets/images/concrete/column_rec.png",
                     width: 30,
                     height: 24,
                   ),
@@ -33,7 +33,7 @@ class ColumnQuantity extends StatelessWidget {
                 ),
                 BottomNavigationBarItem(
                   icon: Image.asset(
-                    "assets/images/colum_conc.png",
+                    "assets/images/concrete/colum_conc.png",
                     width: 30,
                     height: 24,
                   ),

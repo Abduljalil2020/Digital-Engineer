@@ -19,7 +19,7 @@ class BrickQuantity extends StatelessWidget {
               bottomNavigationBar: Container(
                 decoration: const BoxDecoration(
                   image: DecorationImage(
-                      image: AssetImage('images/brick/brick_back2.png'),
+                      image: AssetImage('assets/images/brick/brickf.png'),
                       fit: BoxFit.fill),
                 ),
                 child: BottomNavigationBar(

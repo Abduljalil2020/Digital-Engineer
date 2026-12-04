@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -41,7 +44,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                             children: const [
                               Image(
                                 image: AssetImage(
-                                    'assets/images/slab_conc.png'),
+                                    'assets/images/concrete/slab_conc.png'),
                               ),
                             ],
                           )),
@@ -57,7 +60,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                                     label: ' الطول/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.slabLength = num.parse(value);
+                                      cubit.slabLength = (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -70,7 +73,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                                     label: ' العرض/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.slabWidth = num.parse(value);
+                                      cubit.slabWidth = (num.tryParse(value) ?? 0);
                                     },
 
                                   ),
@@ -84,7 +87,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                                     label: 'سمك البلاطة/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.slabHeight = num.parse(value);
+                                      cubit.slabHeight = (num.tryParse(value) ?? 0);
                                     },
 
                                   ),
@@ -108,7 +111,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                               label: 'المحتوى الاسمنتي',
                               type: TextInputType.number,
                               onChange: (value) {
-                                cubit.slabCementRatio = num.parse(value);
+                                cubit.slabCementRatio = (num.tryParse(value) ?? 0);
                               },
 
                             ),
@@ -122,7 +125,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                               label: 'عدد البلاطات',
                               type: TextInputType.number,
                               onChange: (value) {
-                                cubit.slabNumber = num.parse(value);
+                                cubit.slabNumber = (num.tryParse(value) ?? 0);
                               },
 
                             ),
@@ -135,6 +138,7 @@ final  TextEditingController slabNumberController = TextEditingController();
                       child: resultButton(
                         function: () {
                           cubit.calculateSlabsConcreteVolume();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -219,6 +223,8 @@ final  TextEditingController slabNumberController = TextEditingController();
                 const SizedBox(
                   height: 20,
                 ),
+                ExportPdfButton(buildData: () => Reports.slab(cubit)),
+                const AdBanner(),
               ],
             ),
           );

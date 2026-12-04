@@ -1,3 +1,6 @@
+import '../../shared/pdf/export_pdf_button.dart';
+import '../../shared/pdf/reports.dart';
+import '../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -65,7 +68,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.blokLengthM3 =
-                                          double.parse(value);
+                                          (double.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -78,7 +81,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                                     label: 'عرض البلوك/م',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.blokWidthM3 = double.parse(value);
+                                      cubit.blokWidthM3 = (double.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -92,7 +95,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.blokHeightM3 =
-                                          double.parse(value);
+                                          (double.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -106,7 +109,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.wallLengthM3 =
-                                          double.parse(value);
+                                          (double.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -127,7 +130,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                                 label: 'ارتفاع الجدار/م',
                                 type: TextInputType.number,
                                 onChange: (value) {
-                                  cubit.wallHeightM3 = double.parse(value);
+                                  cubit.wallHeightM3 = (double.tryParse(value) ?? 0);
                                 },
                               ),
                             ),
@@ -142,7 +145,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                                 label: 'عرض الجدار/م',
                                 type: TextInputType.number,
                                 onChange: (value) {
-                                  cubit.wallWidthM3 = double.parse(value);
+                                  cubit.wallWidthM3 = (double.tryParse(value) ?? 0);
                                 },
                               ),
                             ),
@@ -154,6 +157,7 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                         child: resultButton(
                           function: () {
                             cubit.calculateBrickM3Quantity();
+                            AdsManager.instance.onCalculatePressed();
                           },
                           text: 'احسب',
                           background: const Color(0xFFE6A500),
@@ -197,6 +201,8 @@ class SmallBrickM3BrickQuantity extends StatelessWidget {
                     ],
                   ),
                 ),
+                ExportPdfButton(buildData: () => Reports.brickM3(cubit)),
+                const AdBanner(),
               ],
             ),
           );

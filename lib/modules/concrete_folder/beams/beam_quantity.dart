@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/components/button_component.dart';
@@ -39,7 +42,7 @@ class BeamQuantity extends StatelessWidget {
                               child: Column(
                             children: const [
                               Image(
-                                image: AssetImage('assets/images/beam.png'),
+                                image: AssetImage('assets/images/concrete/beam.png'),
                               ),
                             ],
                           )),
@@ -55,7 +58,7 @@ class BeamQuantity extends StatelessWidget {
                                     label: 'الطول/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.beamLength = num.parse(value);
+                                      cubit.beamLength = (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -68,7 +71,7 @@ class BeamQuantity extends StatelessWidget {
                                     label: 'العرض/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.beamWidth = num.parse(value);
+                                      cubit.beamWidth = (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -81,7 +84,7 @@ class BeamQuantity extends StatelessWidget {
                                     label: 'الإرتفاع/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.beamHeight = num.parse(value);
+                                      cubit.beamHeight = (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -104,7 +107,7 @@ class BeamQuantity extends StatelessWidget {
                               label: 'المحتوى الأسمنتي',
                               type: TextInputType.number,
                               onChange: (value) {
-                                cubit.beamCementRatio = num.parse(value);
+                                cubit.beamCementRatio = (num.tryParse(value) ?? 0);
                               },
                             ),
                           ),
@@ -117,7 +120,7 @@ class BeamQuantity extends StatelessWidget {
                               label: 'عدد الكمرات',
                               type: TextInputType.number,
                               onChange: (value) {
-                                cubit.beamNumber = num.parse(value);
+                                cubit.beamNumber = (num.tryParse(value) ?? 0);
                               },
                             ),
                           ),
@@ -129,6 +132,7 @@ class BeamQuantity extends StatelessWidget {
                       child: resultButton(
                         function: () {
                           cubit.calculateBeamConcreteVolume();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -213,6 +217,8 @@ class BeamQuantity extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
+                ExportPdfButton(buildData: () => Reports.beam(cubit)),
+                const AdBanner(),
               ],
             ),
           );

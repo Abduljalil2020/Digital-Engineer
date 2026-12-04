@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -44,7 +47,7 @@ class FootingSteelQuantity extends StatelessWidget {
                               children: const [
                                 Image(
                                   image: AssetImage(
-                                      'assets/images/footing_steel.png'),
+                                      'assets/images/steel/footing_steel.png'),
                                 ),
                               ],
                             ),
@@ -80,7 +83,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                     label: 'طول السيخ/متر',
                                     type: TextInputType.number,
                                     onChange: (value) {
-                                      cubit.footLengthStLe = num.parse(value);
+                                      cubit.footLengthStLe = (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -94,7 +97,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.footBarNumStLe =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -108,7 +111,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.footBarDiameterLe =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -133,7 +136,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                       label: 'عدد القواعد',
                                       type: TextInputType.number,
                                       onChange: (value) {
-                                        cubit.footNumberSt = num.parse(value);
+                                        cubit.footNumberSt = (num.tryParse(value) ?? 0);
                                       },
                                     ),
                                   ),
@@ -175,7 +178,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.footLengthStWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -189,7 +192,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.footBarNumStWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -203,7 +206,7 @@ class FootingSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.footBarDiameterWi =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -217,6 +220,7 @@ class FootingSteelQuantity extends StatelessWidget {
                         child: resultButton(
                           function: () {
                             cubit.calculateFootSteelWeight();
+                            AdsManager.instance.onCalculatePressed();
                           },
                           text: 'احسب',
                           background: const Color(0xffffb703),
@@ -253,7 +257,9 @@ class FootingSteelQuantity extends StatelessWidget {
                 ),
                 const SizedBox(
                   height: 30,
-                )
+                ),
+                ExportPdfButton(buildData: () => Reports.footingSteel(cubit)),
+                const AdBanner(),
               ],
             ),
           );

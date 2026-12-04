@@ -1,3 +1,6 @@
+import '../../../shared/pdf/export_pdf_button.dart';
+import '../../../shared/pdf/reports.dart';
+import '../../../shared/ads/ads.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,7 +48,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                             children: const [
                               Image(
                                 image: AssetImage(
-                                    'assets/images/colum_steel.png'),
+                                    'assets/images/steel/colum_steel.png'),
                               ),
                             ],
                           )),
@@ -63,7 +66,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.columnBarNumSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -77,7 +80,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.columnLengthSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -92,7 +95,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.columnDiameterSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -107,7 +110,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.columnDiameterStirupSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -122,7 +125,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.columnStirupNumSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -137,7 +140,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                                     type: TextInputType.number,
                                     onChange: (value) {
                                       cubit.columnStirupLengthSt =
-                                          num.parse(value);
+                                          (num.tryParse(value) ?? 0);
                                     },
                                   ),
                                 ),
@@ -152,6 +155,7 @@ class ColumnSteelQuantity extends StatelessWidget {
                       child: resultButton(
                         function: () {
                           cubit.calculateColumnSteelWeight();
+                          AdsManager.instance.onCalculatePressed();
                         },
                         text: 'احسب',
                         background: const Color(0xFFE6A500),
@@ -216,6 +220,8 @@ class ColumnSteelQuantity extends StatelessWidget {
                     ],
                   ),
                 ),
+                ExportPdfButton(buildData: () => Reports.columnSteel(cubit)),
+                const AdBanner(),
               ],
             ),
           );

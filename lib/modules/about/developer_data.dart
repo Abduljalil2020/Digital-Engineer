@@ -152,9 +152,7 @@ class DeveloperData extends StatelessWidget {
                                  cubit.whatsapp();
                                },
                                child:  const Center (
-                                   child: Icon
-                                 (
-                                  FontAwesomeIcons.whatsapp,
+                                   child: FaIcon(FontAwesomeIcons.whatsapp,
                                    size: 32
                                )
                                ),
@@ -188,9 +186,7 @@ class DeveloperData extends StatelessWidget {
                                  cubit.linkidin();
                                },
                                child:  const Center (
-                                   child: Icon
-                                     (
-                                       FontAwesomeIcons.linkedin,
+                                   child: FaIcon(FontAwesomeIcons.linkedin,
                                        size: 32
                                    )
                                ),
@@ -208,7 +204,40 @@ class DeveloperData extends StatelessWidget {
 
                        ],
                      ) ,
+                     const SizedBox(
+                       height: 20,
+                     ),
+                     Row(
+                       children: [
+                         CircleAvatar(
+                           radius: 25,
+                           child: Material(
+                             shape: const CircleBorder(),
+                             clipBehavior: Clip.hardEdge,
+                             color: Colors.red,
+                             child: InkWell(
+                               onTap: () {
+                                 cubit.youtube();
+                               },
+                               child:  const Center (
+                                   child: FaIcon(FontAwesomeIcons.youtube,
+                                       size: 32
+                                   )
+                               ),
+                             ), // InkWell
+                           ),),
+                         const SizedBox(
+                           width: 20,
+                         ),
+                         const Text(
+                           'Youtube شرح البرنامج',style: TextStyle(
+                             fontWeight: FontWeight.bold,
+                             fontSize: 18
+                         ),
+                         )
 
+                       ],
+                     ) ,
 
 
                      // Material
